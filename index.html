@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>极速修 - 石家庄专业电脑维修服务</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary: #3a86ff;
+            --primary-light: #a0c6ff;
+            --primary-dark: #2667cc;
+            --secondary: #ff9e00;
+            --accent: #ff595e;
+            --light-bg: #f8f9fa;
+            --white: #ffffff;
+            --gray-light: #e9ecef;
+            --gray: #adb5bd;
+            --gray-dark: #495057;
+            --dark: #212529;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 15px 30px rgba(0, 0, 0, 0.12);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            background-color: var(--white);
+            color: var(--dark);
+            line-height: 1.7;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .logo-sub {
+            font-size: 12px;
+            color: var(--primary);
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+        
+        .nav-links a {
+            color: var(--gray-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background: var(--primary);
+            bottom: -5px;
+            left: 0;
+            border-radius: 3px;
+        }
+        
+        .header-contact {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+        
+        .phone-number {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            margin-bottom: 5px;
+        }
+        
+        .phone-desc {
+            font-size: 13px;
+            color: var(--gray);
+        }
+        
+        /* 英雄区域 */
+        .hero {
+            padding: 180px 0 100px;
+            background: linear-gradient(135deg, rgba(248, 249, 250, 0.9) 0%, rgba(232, 240, 254, 0.9) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--primary-light) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            opacity: 0.4;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            line-height: 1.2;
+            max-width: 700px;
+        }
+        
+        .hero-highlight {
+            color: var(--primary);
+            position: relative;
+        }
+        
+        .hero-highlight::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 8px;
+            background-color: rgba(255, 158, 0, 0.3);
+            bottom: 5px;
+            left: 0;
+            z-index: -1;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray-dark);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        /* 服务区域 */
+        .services {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .section-title p {
+            color: var(--gray-dark);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            padding: 40px 30px;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            border-top: 5px solid transparent;
+            text-align: center;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+            border-top-color: var(--primary);
+        }
+        
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background-color: rgba(58, 134, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: var(--primary);
+            font-size: 32px;
+            transition: var(--transition);
+        }
+        
+        .service-card:hover .service-icon {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .service-card p {
+            color: var(--gray-dark);
+            margin-bottom: 20px;
+        }
+        
+        /* 为什么选择我们 */
+        .why-us {
+            padding: 100px 0;
+            background-color: var(--light-bg);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+        
+        .feature {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 24px;
+            box-shadow: var(--shadow);
+            flex-shrink: 0;
+        }
+        
+        .feature-content h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        /* 预约区域 */
+        .booking {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+        
+        .booking-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .booking-info {
+            padding-right: 30px;
+        }
+        
+        .booking-info h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        .booking-info p {
+            color: var(--gray-dark);
+            margin-bottom: 30px;
+        }
+        
+        .process-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        
+        .step-content h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        
+        /* 腾讯问卷表单容器 */
+        .form-container {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow-hover);
+            border: 1px solid var(--gray-light);
+        }
+        
+        .form-header {
+            margin-bottom: 30px;
+        }
+        
+        .form-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .form-header p {
+            color: var(--gray-dark);
+        }
+        
+        .questionnaire-container {
+            width: 100%;
+            height: 550px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--gray-light);
+        }
+        
+        /* 底部样式 */
+        footer {
+            background-color: var(--dark);
+            color: var(--gray-light);
+            padding: 80px 0 40px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .footer-column h4 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: var(--white);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+            bottom: 0;
+            left: 0;
+            border-radius: 2px;
+        }
+        
+        .footer-column p, .footer-column a {
+            color: var(--gray);
+            margin-bottom: 12px;
+            display: block;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-column a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+        
+        .contact-info {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .contact-info i {
+            color: var(--primary);
+            margin-top: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .booking-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .booking-info {
+                padding-right: 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .nav-links {
+                gap: 25px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 0;
+            }
+            
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .header-contact {
+                align-items: center;
+            }
+            
+            .hero {
+                padding: 220px 0 80px;
+                text-align: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .services, .why-us, .booking {
+                padding: 70px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-out forwards;
+        }
+        
+        .slide-up {
+            animation: slideUp 0.8s ease-out forwards;
+        }
+        
+        /* 浮动动画 */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .float-animation {
+            animation: float 5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div>
+                    <div class="logo-text">极速修</div>
+                    <div class="logo-sub">石家庄电脑维修</div>
+                </div>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="#home" class="active">首页</a>
+                <a href="#services">服务项目</a>
+                <a href="#why-us">为什么选我们</a>
+                <a href="#booking">预约维修</a>
+                <a href="#contact">联系我们</a>
+            </nav>
+            
+            <div class="header-contact">
+                <a href="tel:13932135465" class="phone-number">
+                    <i class="fas fa-phone-alt"></i> 13932135465
+                </a>
+                <div class="phone-desc">周一至周日 8:00-21:00</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1 class="slide-up">石家庄<span class="hero-highlight">专业电脑维修</span>，快速上门，立等可取</h1>
+            <p class="slide-up">10年专业维修经验，服务石家庄上万客户。台式机、笔记本、一体机专业维修，硬件升级，数据恢复，系统安装，网络维护。免费检测，透明报价，90天质保。</p>
+            <div class="hero-buttons slide-up">
+                <a href="#booking" class="btn btn-primary">
+                    <i class="fas fa-calendar-alt"></i> 立即预约
+                </a>
+                <a href="tel:13932135465" class="btn btn-secondary">
+                    <i class="fas fa-phone-alt"></i> 电话咨询
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 服务项目 -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>我们的服务</h2>
+                <p>提供全方位电脑维修与技术服务，快速解决各类电脑问题</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card slide-up">
+                    <div class="service-icon float-animation">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <h3>台式机维修</h3>
+                    <p>专业诊断台式电脑硬件故障，主板、CPU、显卡、电源等部件检测与维修，提供硬件升级方案，延长电脑使用寿命。</p>
+                    <a href="#booking" class="btn btn-secondary" style="padding: 10px 25px; font-size: 14px;">
+                        预约维修 <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="service-card slide-up">
+                    <div class="service-icon float-animation" style="animation-delay: 0.5s;">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3>笔记本维修</h3>
+                    <p>各品牌笔记本专业维修，屏幕更换、键盘维修、主板芯片级维修、电池更换、散热清理等全方位笔记本维修服务。</p>
+                    <a href="#booking" class="btn btn-secondary" style="padding: 10px 25px; font-size: 14px;">
+                        预约维修 <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="service-card slide-up">
+                    <div class="service-icon float-animation" style="animation-delay: 1s;">
+                        <i class="fas fa-hdd"></i>
+                    </div>
+                    <h3>数据恢复</h3>
+                    <p>硬盘损坏、误删除、病毒攻击导致的数据丢失问题，我们提供专业数据恢复服务，最大程度挽救您的重要数据。</p>
+                    <a href="#booking" class="btn btn-secondary" style="padding: 10px 25px; font-size: 14px;">
+                        预约服务 <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 为什么选择我们 -->
+    <section class="why-us" id="why-us">
+        <div class="container">
+            <div class="section-title">
+                <h2>为什么选择极速修</h2>
+                <p>我们以专业、快速、可靠的服务赢得客户信赖</p>
+            </div>
+            
+            <div class="features">
+                <div class="feature slide-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h4>快速响应</h4>
+                        <p>石家庄市区2小时内上门，郊区当日到达，紧急情况1小时响应。</p>
+                    </div>
+                </div>
+                
+                <div class="feature slide-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h4>专业团队</h4>
+                        <p>10年维修经验工程师团队，持证上岗，定期技术培训。</p>
+                    </div>
+                </div>
+                
+                <div class="feature slide-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-tag"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h4>透明报价</h4>
+                        <p>维修前确认价格，无隐形消费，配件价格公开透明。</p>
+                    </div>
+                </div>
+                
+                <div class="feature slide-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h4>质量保证</h4>
+                        <p>所有维修服务提供90天质保，让您售后无忧。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 预约区域 -->
+    <section class="booking" id="booking">
+        <div class="container">
+            <div class="section-title">
+                <h2>在线预约维修</h2>
+                <p>简单3步，快速预约专业电脑维修服务</p>
+            </div>
+            
+            <div class="booking-container">
+                <div class="booking-info slide-up">
+                    <h3>简单三步，快速维修</h3>
+                    <p>选择服务类型并填写基本信息，我们的客服将在30分钟内与您确认具体维修时间。石家庄市区<span style="color: var(--primary); font-weight: 600;">2小时内上门服务</span>，郊区当日到达。</p>
+                    
+                    <div class="process-steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>在线预约</h4>
+                                <p>填写右侧预约表单，选择服务类型和方便的时间</p>
+                            </div>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>客服确认</h4>
+                                <p>客服30分钟内与您联系，确认具体上门时间和地址</p>
+                            </div>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>上门维修</h4>
+                                <p>工程师按时上门，专业检测维修，完成后付款</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 40px; padding: 20px; background-color: var(--light-bg); border-radius: var(--radius);">
+                        <h4 style="margin-bottom: 10px; color: var(--dark);"><i class="fas fa-exclamation-circle" style="color: var(--accent);"></i> 紧急服务</h4>
+                        <p>如需紧急服务，请直接致电：<a href="tel:13932135465" style="color: var(--primary); font-weight: 700; text-decoration: none;">13932135465</a></p>
+                    </div>
+                </div>
+                
+                <div class="form-container slide-up">
+                    <div class="form-header">
+                        <h3>维修预约表单</h3>
+                        <p>请选择服务类型并填写您的联系信息</p>
+                    </div>
+                    
+                    <!-- 腾讯问卷iframe -->
+                    <iframe src="https://wj.qq.com/s2/25323146/fa70/" 
+                            width="100%" 
+                            height="600" 
+                            frameborder="0" 
+                            allowtransparency="true"
+                            scrolling="auto"
+                            style="border-radius: 10px; border: 1px solid var(--border-color);"
+                            title="石家庄电脑维修预约表单"
+                            loading="lazy">
+                    </iframe>
+
+                    </div>
+                    
+                    <div style="margin-top: 20px; font-size: 0.9rem; color: var(--gray); text-align: center;">
+                        <p><i class="fas fa-lock"></i> 您的信息将被严格保密，仅用于维修服务联系</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部 -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>极速修电脑维修</h4>
+                    <p>石家庄专业的电脑维修服务商，拥有10年行业经验，致力于为个人和企业提供高效可靠的技术支持服务。</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-weixin"></i></a>
+                        <a href="#"><i class="fab fa-weibo"></i></a>
+                        <a href="#"><i class="fab fa-qq"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>快速链接</h4>
+                    <a href="#home">首页</a>
+                    <a href="#services">服务项目</a>
+                    <a href="#why-us">为什么选我们</a>
+                    <a href="#booking">预约维修</a>
+                    <a href="#contact">联系我们</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>服务项目</h4>
+                    <a href="#services">台式机维修</a>
+                    <a href="#services">笔记本维修</a>
+                    <a href="#services">数据恢复</a>
+                    <a href="#services">系统安装</a>
+                    <a href="#services">网络维护</a>
+                    <a href="#services">硬件升级</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>联系我们</h4>
+                    <div class="contact-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>石家庄市长安区中山东路123号科技大厦8层</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <div><a href="tel:13932135465" style="color: var(--gray); text-decoration: none;">13932135465</a></div>
+                            <div style="font-size: 0.9rem; margin-top: 5px;">周一至周日 8:00-21:00</div>
+                        </div>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-envelope"></i>
+                        <span>support@jisuxiu.com</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 石家庄极速修电脑维修服务有限公司 版权所有 冀ICP备12345678号</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 滚动动画效果
+        document.addEventListener('DOMContentLoaded', function() {
+            const slideElements = document.querySelectorAll('.slide-up');
+            
+            const slideInOnScroll = function() {
+                slideElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.style.opacity = "1";
+                        element.style.transform = "translateY(0)";
+                    }
+                });
+            };
+            
+            // 初始设置
+            slideElements.forEach(element => {
+                element.style.opacity = "0";
+                element.style.transform = "translateY(30px)";
+                element.style.transition = "opacity 0.8s ease, transform 0.8s ease";
+            });
+            
+            // 监听滚动
+            window.addEventListener('scroll', slideInOnScroll);
+            
+            // 初始调用一次
+            slideInOnScroll();
+            
+            // 平滑滚动
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                        
+                        // 更新导航激活状态
+                        document.querySelectorAll('.nav-links a').forEach(link => {
+                            link.classList.remove('active');
+                        });
+                        this.classList.add('active');
+                    }
+                });
+            });
+            
+            // 导航高亮
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            window.addEventListener('scroll', () => {
+                let current = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (scrollY >= (sectionTop - 150)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+            
+            // 表单提交模拟
+            const bookingBtns = document.querySelectorAll('.btn-primary, .btn-secondary');
+            bookingBtns.forEach(btn => {
+                if (btn.getAttribute('href') === '#booking') {
+                    btn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        document.querySelector('#booking').scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
